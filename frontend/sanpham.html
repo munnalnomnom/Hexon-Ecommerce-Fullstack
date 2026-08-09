@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HexonStore | Hightech equipment </title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar-->
+<div class="navbar">
+    <nav>
+        <div class="logo-container">
+            <a href="homepage.html" class="logo">
+                <img src="image/logo.svg" alt="logo" width="45px">
+                <span class="logo-text">HEXONSTORE</span>
+            </a>
+        </div>
+        
+        <div class="hamburger">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+        
+        <ul class="nav-menu">
+            <li><a href="gioithieu.html">GIỚI THIỆU</a></li>
+            <li><a href="tintuc.html">TIN TỨC</a></li>
+            <li><a href="tuyendung.html">TUYỂN DỤNG</a></li>
+            <li><a href="lienhe.html">LIÊN HỆ</a></li>
+            <li><a href="sanpham.html">SẢN PHẨM</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="login.html">ĐĂNG NHẬP</a></li>
+        </ul>
+        
+        <a href="giohang.html" class="cart-icon">
+            <i class="fa fa-shopping-cart" style="font-size:24px"></i>
+        </a>
+    </nav>
+</div>
+<script src="js/navbar.js"></script>
+
+    <!-- Products Section -->
+    <section class="products-section">
+        <div class="products-container">
+            <h1 class="products-title">Sản Phẩm</h1>
+            
+            <!-- Category tabs -->
+            <div class="category-tabs">
+                <button class="category-tab active" data-category="all">Tất cả</button>
+                <button class="category-tab" data-category="laptop">Laptop</button>
+                <button class="category-tab" data-category="smartphone">Smartphone</button>
+                <button class="category-tab" data-category="tablet">Tablet</button>
+                <button class="category-tab" data-category="tainghe">Tai nghe</button>
+                <button class="category-tab" data-category="phukien">Phụ kiện</button>
+            </div>
+            
+            <!-- Active filters display -->
+            <div class="active-filters" id="activeFilters"></div>
+            
+            <!-- Filter and search -->
+            <div class="filter-container">
+                <div class="filter-group">
+                    <div class="filter-wrapper">
+                        <button class="filter-select" id="brandFilter">Thương hiệu <i class="fas fa-chevron-down"></i></button>
+                        <div class="filter-dropdown" id="brandDropdown">
+                            <div class="filter-dropdown-item" data-brand="apple">Apple</div>
+                            <div class="filter-dropdown-item" data-brand="samsung">Samsung</div>
+                            <div class="filter-dropdown-item" data-brand="dell">Dell</div>
+                            <div class="filter-dropdown-item" data-brand="asus">Asus</div>
+                            <div class="filter-dropdown-item" data-brand="sony">Sony</div>
+                            <div class="filter-dropdown-item" data-brand="logitech">Logitech</div>
+                            <div class="filter-dropdown-item" data-brand="xiaomi">Xiaomi</div>
+                            <div class="filter-dropdown-item" data-brand="lenovo">Lenovo</div>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-wrapper">
+                        <button class="filter-select" id="priceFilter">Giá <i class="fas fa-chevron-down"></i></button>
+                        <div class="filter-dropdown" id="priceDropdown">
+                            <div class="filter-dropdown-item" data-price="low">Dưới 5 triệu</div>
+                            <div class="filter-dropdown-item" data-price="medium">5 - 15 triệu</div>
+                            <div class="filter-dropdown-item" data-price="high">15 - 30 triệu</div>
+                            <div class="filter-dropdown-item" data-price="premium">Trên 30 triệu</div>
+                            <div style="padding: 10px 15px;">
+                                <div class="price-range">
+                                    <input type="number" class="price-input" id="minPrice" placeholder="Từ" min="0">
+                                    <span>-</span>
+                                    <input type="number" class="price-input" id="maxPrice" placeholder="Đến" min="0">
+                                    <button class="apply-price" id="applyPriceRange">Áp dụng</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-wrapper">
+                        <button class="filter-select" id="sortFilter">Sắp xếp <i class="fas fa-chevron-down"></i></button>
+                        <div class="filter-dropdown" id="sortDropdown">
+                            <div class="filter-dropdown-item" data-sort="newest">Mới nhất</div>
+                            <div class="filter-dropdown-item" data-sort="price-asc">Giá tăng dần</div>
+                            <div class="filter-dropdown-item" data-sort="price-desc">Giá giảm dần</div>
+                            <div class="filter-dropdown-item" data-sort="rating">Đánh giá cao</div>
+                        </div>
+                    </div>
+                    
+                    <button class="clear-filters" id="clearFilters">Xóa bộ lọc</button>
+                </div>
+                
+                <div class="search-box">
+                    <input type="text" class="search-input" id="searchInput" placeholder="Tìm kiếm sản phẩm...">
+                    <button type="button" class="search-button" id="searchButton"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+            
+            <!-- Products item -->
+            <div class="products-item" id="productsContainer">
+            </div>
+            
+            <!-- No results message -->
+            <div class="no-results hidden" id="noResults">
+                <p>Không tìm thấy sản phẩm</p>
+                <button class="clear-filters" id="clearFiltersNoResults">Xóa bộ lọc</button>
+            </div>
+            
+            <!-- Pagination -->
+            <div class="pagination" id="pagination">
+                <a href="#" class="page-item active" data-page="1">1</a>
+                <a href="#" class="page-item" data-page="2">2</a>
+                <a href="#" class="page-item" data-page="3">3</a>
+                <span class="page-dots">...</span>
+                <a href="#" class="page-item" data-page="8">8</a>
+                <a href="#" class="page-item" data-page="next"><i class="fas fa-angle-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>Về HexonStore</h3>
+                    <ul class="footer-links">
+                        <li><a href="gioithieu.html">Giới thiệu</a></li>
+                        <li><a href="tintuc.html">Tin tức</a></li>
+                        <li><a href="tuyendung.html">Tuyển dụng</a></li>
+                        <li><a href="gioithieu.html#contact">Liên hệ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Hỗ trợ khách hàng</h3>
+                    <ul class="footer-links">
+                        <li><a href="faq.html#buy">Hướng dẫn mua hàng</a></li>
+                        <li><a href="faq.html#return">Chính sách đổi trả</a></li>
+                        <li><a href="faq.html#warranty">Bảo hành sản phẩm</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Liên hệ</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Đường ABC, Thanh Xuân, Hà Nội</li>
+                        <li><i class="fas fa-phone"></i> 123456789</li>
+                        <li><i class="fas fa-envelope"></i> info@hexonstore.com</li>
+                    </ul>
+                    <div class="social-links">
+                        <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Địa chỉ</h3>
+                    <div class="address-map">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d17718.441070286175!2d105.82730129913115!3d20.99891379044362!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135ac71752d8f79%3A0xd2ec575c01017afa!2zVHLGsOG7nW5nIMSQ4bqhaSBI4buNYyBLaW5oIFThur8gUXXhu5FjIETDom4gKE5FVSk!5e0!3m2!1svi!2s!4v1745337197504!5m2!1svi!2s" 
+                            width="100%" 
+                            height="150" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 HexonStore. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+<!-- Link đến script-->
+    <script src="js/api.js"></script>
+    <script src="js/products.js"></script>
+</body>
+</html>
